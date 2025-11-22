@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultoría Industrial - Deja de perder dinero en tu planta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #2C3E50;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 58, 95, 0.85), rgba(30, 58, 95, 0.85)), 
+                        url('https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1600') center/cover;
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            color: #1E3A5F;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .cta-primary {
+            background: white;
+            color: #1E3A5F;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-primary:hover {
+            background: #ECF0F1;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .microcopy {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Problem Section */
+        .problem {
+            background: #F8F9FA;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 60px;
+            color: #1E3A5F;
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .pain-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .pain-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .pain-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .pain-card h3 {
+            font-size: 1.4rem;
+            color: #1E3A5F;
+            margin-bottom: 15px;
+        }
+
+        .pain-card p {
+            color: #5D6D7E;
+            line-height: 1.8;
+        }
+
+        .problem-conclusion {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #2E5C8A;
+            font-weight: 500;
+            max-width: 800px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        /* Solutions Section */
+        .solutions {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .solution-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #5D6D7E;
+            margin-bottom: 60px;
+        }
+
+        .pillar {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: start;
+        }
+
+        .pillar:nth-child(even) {
+            direction: rtl;
+        }
+
+        .pillar:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .pillar-number {
+            font-size: 5rem;
+            font-weight: 700;
+            color: #1E3A5F;
+            opacity: 0.2;
+            line-height: 1;
+            border-left: 5px solid #1E3A5F;
+            padding-left: 20px;
+        }
+
+        .pillar-content h3 {
+            font-size: 2rem;
+            color: #1E3A5F;
+            margin-bottom: 10px;
+        }
+
+        .pillar-content h4 {
+            font-size: 1.1rem;
+            color: #2E5C8A;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .pillar-content p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .pillar-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .pillar-content li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .pillar-content li:before {
+            content: "•";
+            color: #2E5C8A;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Why Us Section */
+        .why-us {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: 1fr 200px 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+            align-items: center;
+        }
+
+        .partner-card {
+            text-align: center;
+        }
+
+        .partner-card h3 {
+            font-size: 1.8rem;
+            color: #1E3A5F;
+            margin-bottom: 10px;
+        }
+
+        .partner-card h4 {
+            font-size: 1rem;
+            color: #2E5C8A;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .partner-card p {
+            text-align: left;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .partner-highlight {
+            font-weight: 500;
+            color: #1E3A5F;
+            font-style: italic;
+        }
+
+        .yin-yang {
+            font-size: 6rem;
+            color: #1E3A5F;
+            opacity: 0.3;
+        }
+
+        .fusion-box {
+            background: #1E3A5F;
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .fusion-box h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .fusion-box p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .fusion-highlight {
+            font-size: 1.1rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* Process Section */
+        .process {
+            background: #F8F9FA;
+            padding: 80px 20px;
+        }
+
+        .steps {
+            display: grid;
+            gap: 40px;
+            position: relative;
+        }
+
+        .step {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2E5C8A;
+            text-align: center;
+        }
+
+        .step-content h3 {
+            font-size: 1.8rem;
+            color: #1E3A5F;
+            margin-bottom: 5px;
+        }
+
+        .step-duration {
+            color: #5D6D7E;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .step-content p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .step-deliverable {
+            background: #ECF0F1;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        .callout-box {
+            background: #2E5C8A;
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 40px;
+            font-size: 1.3rem;
+        }
+
+        /* CTA Final Section */
+        .cta-final {
+            background: #1E3A5F;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .cta-final h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-final h3 {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 15px 35px;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 15px;
+            transition: all 0.3s;
+        }
+
+        .cta-secondary:hover {
+            background: white;
+            color: #1E3A5F;
+        }
+
+        /* Footer */
+        footer {
+            background: #2C3E50;
+            color: #ECF0F1;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column p {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        .footer-column a {
+            color: #ECF0F1;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #2E5C8A;
+        }
+
+        .footer-legal {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #5D6D7E;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .close {
+            color: #5D6D7E;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #1E3A5F;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #2C3E50;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ECF0F1;
+            border-radius: 5px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: start;
+            gap: 10px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-top: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .partners-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .yin-yang {
+                font-size: 4rem;
+            }
+
+            .pillar {
+                grid-template-columns: 1fr;
+            }
+
+            .pillar-number {
+                text-align: center;
+                border-left: none;
+                border-top: 5px solid #1E3A5F;
+                padding-left: 0;
+                padding-top: 10px;
+            }
+
+            .step {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-secondary {
+                margin-left: 0;
+                margin-top: 15px;
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="badge">Ingeniería + Negocios</div>
+        <div class="container">
+            <h1>Deja de perder dinero en tu planta industrial</h1>
+            <h2>Combinamos ingeniería mecánica con estrategia comercial para que tu operación sea rentable, no solo funcional</h2>
+            <button class="cta-primary" onclick="openModal()">📅 Solicitar Diagnóstico Inicial</button>
+            <p class="microcopy">Sin compromiso. Primera consulta sin costo.</p>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <h2 class="section-title">¿Te suena familiar?</h2>
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <div class="pain-icon">📦</div>
+                    <h3>"Tu stock nunca cuadra"</h3>
+                    <p>Faltantes críticos que frenan producción. Excedentes que inmovilizan tu capital. Inventarios que nadie controla realmente.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon">⚙️</div>
+                    <h3>"Producción con cuellos de botella constantes"</h3>
+                    <p>Tiempos muertos que nadie explica. Procesos que dependen de una sola persona. Máquinas paradas más tiempo del que deberían.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon">📉</div>
+                    <h3>"Clientes devuelven productos"</h3>
+                    <p>Calidad inconsistente. Plazos que no cumples. Costos de re-trabajo que te comen la rentabilidad.</p>
+                </div>
+            </div>
+            <p class="problem-conclusion">"Cada uno de estos problemas técnicos es, en realidad, un problema de negocio que sangra tu cuenta bancaria."</p>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions">
+        <div class="container">
+            <h2 class="section-title">Tres pilares para recuperar el control</h2>
+            <p class="solution-subtitle">No vendemos teoría. Implementamos soluciones medibles.</p>
+
+            <div class="pillar">
+                <div class="pillar-number">01</div>
+                <div class="pillar-content">
+                    <h3>Excellence Operations</h3>
+                    <h4>Supply Chain & Gestión de Stock</h4>
+                    <p>Optimizamos tu cadena de suministro de punta a punta. Implementamos sistemas de control de inventario que funcionan. Diseñamos flujos logísticos que reducen costos operativos hasta 30%.</p>
+                    <strong>Entregables clave:</strong>
+                    <ul>
+                        <li>Mapeo de flujo de materiales</li>
+                        <li>Sistema de reposición inteligente</li>
+                        <li>KPIs de rotación y obsolescencia</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pillar">
+                <div class="pillar-number">02</div>
+                <div class="pillar-content">
+                    <h3>Process Engineering</h3>
+                    <h4>Workflows & Eficiencia de Producción</h4>
+                    <p>Analizamos cada etapa de tu proceso productivo. Eliminamos desperdicios (tiempo, material, energía). Re-diseñamos layouts y secuencias para aumentar throughput sin inversión en nueva maquinaria.</p>
+                    <strong>Entregables clave:</strong>
+                    <ul>
+                        <li>Análisis de capacidad instalada</li>
+                        <li>Rediseño de procesos críticos</li>
+                        <li>Planes de mantenimiento predictivo</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pillar">
+                <div class="pillar-number">03</div>
+                <div class="pillar-content">
+                    <h3>R&D Solutions</h3>
+                    <h4>Desarrollo de Producto e Ingeniería</h4>
+                    <p>Convertimos ideas en productos fabricables. Mejoramos diseños existentes para reducir costos de producción. Validamos viabilidad técnica y comercial antes de invertir.</p>
+                    <strong>Entregables clave:</strong>
+                    <ul>
+                        <li>Prototipado rápido</li>
+                        <li>Análisis de manufacturabilidad</li>
+                        <li>Estudios de factibilidad técnico-económica</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="why-us">
+        <div class="container">
+            <h2 class="section-title">Hablamos tu idioma y el de tus máquinas</h2>
+            <p class="solution-subtitle">La combinación que tu planta necesita</p>
+
+            <div class="partners-grid">
+                <div class="partner-card">
+                    <h3>Ingeniero Mecánico</h3>
+                    <h4>Director de Operaciones</h4>
+                    <p>Entiende de tolerancias, materiales, termodinámica y mecánica de fluidos. Diagnostica fallas en equipos. Diseña soluciones técnicas viables.</p>
+                    <p class="partner-highlight">Pero también sabe que: Una máquina perfecta que produce algo que no se vende es solo un gasto.</p>
+                </div>
+
+                <div style="text-align: center;">
+                    <div class="yin-yang">☯</div>
+                </div>
+
+                <div class="partner-card">
+                    <h3>Licenciado en Comercialización</h3>
+                    <h4>Director de Negocios</h4>
+                    <p>Entiende de márgenes, flujo de caja, estrategia de precios y posicionamiento. Optimiza para rentabilidad. Mide ROI.</p>
+                    <p class="partner-highlight">Pero también sabe que: Un plan comercial brillante colapsa si la planta no puede entregar.</p>
+                </div>
+            </div>
+
+            <div class="fusion-box">
+                <h3>Juntos = Soluciones Reales</h3>
+                <p>"No arreglamos máquinas para que funcionen. Las optimizamos para que tu negocio gane dinero. No diseñamos procesos eficientes. Diseñamos procesos rentables."</p>
+                <p class="fusion-highlight">Esta es la diferencia entre una consultoría técnica tradicional y [NOMBRE DE TU EMPRESA].</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <h2 class="section-title">Un proceso claro, resultados medibles</h2>
+            <p class="solution-subtitle">Tres pasos desde el diagnóstico hasta la implementación</p>
+
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Diagnóstico Express</h3>
+                        <p class="step-duration">Duración: 5-7 días</p>
+                        <p>Visitamos tu planta. Entrevistamos a tu equipo. Analizamos datos operativos y financieros. Identificamos las 3 fugas de dinero más críticas.</p>
+                        <div class="step-deliverable">
+                            <strong>Entregable:</strong> Informe ejecutivo de diagnóstico + propuesta de valor cuantificada (cuánto puedes recuperar).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Plan de Acción</h3>
+                        <p class="step-duration">Duración: 2-3 semanas</p>
+                        <p>Co-diseñamos la solución contigo. Priorizamos quick-wins vs. mejoras estructurales. Definimos KPIs, responsables y cronograma.</p>
+                        <div class="step-deliverable">
+                            <strong>Entregable:</strong> Roadmap de implementación con hitos, inversiones requeridas y ROI proyectado.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Ejecución y Medición</h3>
+                        <p class="step-duration">Duración: Variable (proyectos de 3 a 12 meses)</p>
+                        <p>Implementamos junto a tu equipo (no nos vamos y te dejamos un PDF). Capacitamos a tu gente. Medimos resultados semana a semana. Ajustamos sobre la marcha.</p>
+                        <div class="step-deliverable">
+                            <strong>Entregable:</strong> Mejoras sostenibles + equipo interno capacitado para mantenerlas.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="callout-box">
+                💡 <strong>"No cobramos por hora. Cobramos por resultados."</strong><br>
+                Si no generamos valor medible, no tiene sentido seguir trabajando juntos.
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta-final">
+        <div class="container">
+            <h2>¿Listo para dejar de perder dinero?</h2>
+            <h3>Agenda tu diagnóstico inicial. Sin costo, sin compromiso, sin vendedores insistentes.</h3>
+            <button class="cta-primary" onclick="openModal()">Solicitar Diagnóstico Inicial</button>
+            <button class="cta-secondary" onclick="window.open('https://linkedin.com', '_blank')">Charlemos por LinkedIn</button>
+            <p class="microcopy">Respuesta en menos de 24 horas hábiles</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>[NOMBRE DE TU EMPRESA]</h4>
+                    <p>Consultoría híbrida en soluciones industriales.</p>
+                    <p>Ingeniería Mecánica + Estrategia Comercial.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Contacto</h4>
+                    <p>📧 info@tuempresa.com</p>
+                    <p>📱 +54 [Teléfono]</p>
+                    <p>📍 [Ciudad], Argentina</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Síguenos</h4>
+                    <a href="#">LinkedIn - Director de Operaciones</a>
+                    <a href="#">LinkedIn - Director de Negocios</a>
+                    <a href="#">LinkedIn - Página Empresa</a>
+                </div>
+            </div>
+            <div class="footer-legal">
+                © 2025 [NOMBRE EMPRESA]. Todos los derechos reservados. | Política de Privacidad
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 style="color: #1E3A5F; margin-bottom: 30px;">Solicitar Diagnóstico Inicial</h2>
+            <form id="contactForm" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label>Nombre completo *</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email corporativo *</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Empresa *</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel">
+                </div>
+                <div class="form-group">
+                    <label>Cargo/Rol *</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>¿Cuál es tu principal desafío operativo? *</label>
+                    <textarea maxlength="200" required></textarea>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="privacy" required>
+                    <label for="privacy">Acepto que [EMPRESA] me contacte para coordinar diagnóstico</label>
+                </div>
+                <button type="submit" class="cta-primary" style="width: 100%;">Solicitar Diagnóstico</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('contactModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('contactModal').style.display = 'none';
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            alert('✓ Solicitud recibida. Te contactaremos en menos de 24 hs.');
+            closeModal();
+            document.getElementById('contactForm').reset();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
